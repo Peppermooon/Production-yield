@@ -952,17 +952,9 @@ table.rpt tbody tr:hover td { filter: brightness(.97); }
 
 :root { --theme-deep:#087a40; --theme-mid:#0a9e56; --theme-tint:#eafaf2; --damage-text:#b84a00; }
 :root[data-theme="ocean"] { --bg:#f1f5f9; --surface:#ffffff; --surface2:#f5f7fa; --border:#d6e0ea; --accent:#5287b0; --accent2:#426f94; --theme-deep:#3e6687; --theme-mid:#4b789b; --theme-tint:#e6eff6; --text:#253448; --muted:#536580; }
-:root[data-theme="midnight"] { color-scheme:dark; --bg:#20252e; --surface:#2c333e; --surface2:#262d37; --border:#414b59; --accent:#8c9fbd; --accent2:#8295b2; --theme-deep:#46556d; --theme-mid:#53647e; --theme-tint:#354153; --text:#e2e7ef; --muted:#b7c3d8; --tbl-pink:#392d50; --tbl-orange:#483126; --tbl-green:#203e39; --damage-text:#ffbc8c; }
-:root[data-theme="emerald"] { color-scheme:dark; --bg:#202e2a; --surface:#2b3c36; --surface2:#25352f; --border:#43594f; --accent:#63aa91; --accent2:#57977f; --theme-deep:#416f5f; --theme-mid:#4d806e; --theme-tint:#354b42; --text:#e1eee8; --muted:#b0cebf; --tbl-pink:#3e3049; --tbl-orange:#473329; --tbl-green:#23483a; --damage-text:#ffbc8c; }
-:root[data-theme="slate"] { --bg:#f0f2f4; --surface:#ffffff; --surface2:#f5f6f7; --border:#d7dde3; --accent:#788896; --accent2:#657583; --theme-deep:#526371; --theme-mid:#687987; --theme-tint:#e8edf0; --text:#263441; --muted:#536170; }
-:root[data-theme="purple"] { --bg:#f5f3f8; --surface:#ffffff; --surface2:#f8f6fa; --border:#e0d9e9; --accent:#9380b5; --accent2:#806da2; --theme-deep:#6b588c; --theme-mid:#806da2; --theme-tint:#eee9f5; --text:#342b43; --muted:#655975; }
 .header-actions{display:flex;align-items:center;gap:10px;flex-shrink:0;}
 .theme-cycle{display:inline-flex;align-items:center;justify-content:center;gap:6px;white-space:nowrap;background:rgba(255,255,255,.13);color:#fff;border:1px solid rgba(255,255,255,.28);border-radius:999px;padding:7px 13px;font:600 12px var(--body);cursor:pointer;transition:background .15s;} .theme-cycle:hover{background:rgba(255,255,255,.23)} .theme-cycle:focus-visible{outline:2px solid #fff;outline-offset:3px} .theme-cycle svg{width:15px;height:15px;flex-shrink:0}
 @media(max-width:768px){.header-actions .live-badge{display:none}.header-actions{gap:4px}.theme-cycle{font-size:11px;padding:6px 9px;gap:4px}.site-header>div:first-child{min-width:0}.site-header h1{font-size:12px}}
-:root[data-theme="midnight"] .auto-field,:root[data-theme="emerald"] .auto-field{color:var(--text)!important;background:var(--theme-tint)!important;border-color:var(--border)!important}
-:root[data-theme="midnight"] .btn-primary,:root[data-theme="emerald"] .btn-primary{color:#101827}
-:root[data-theme="midnight"] .ac-item:hover,:root[data-theme="emerald"] .ac-item:hover{color:var(--text)}
-:root[data-theme="midnight"] .rpt-section-hdr td,:root[data-theme="emerald"] .rpt-section-hdr td{color:#fff}
 #remark-notice{position:fixed;inset:0;margin:auto;width:min(520px,calc(100% - 32px));max-height:calc(100% - 32px);overflow:auto;overscroll-behavior:contain;border:1px solid #9be6c0;border-left:5px solid #0DD171;border-radius:12px;background:#eafaf2;color:#1a1f2e;padding:18px;box-shadow:0 14px 48px rgba(0,0,0,.25);}
 #remark-notice::backdrop{background:rgba(15,23,42,.55);}
 .remark-message-row{display:flex;align-items:flex-start;gap:12px;}
@@ -989,17 +981,16 @@ html.remark-locked,html.remark-locked body,html.remark-locked .page-shell{overfl
 
 
 /* Stable theme button dimensions across all themes. */
-.theme-cycle{box-sizing:border-box;width:160px;min-width:160px;max-width:160px;flex:0 0 160px;height:36px;}
+.theme-cycle{box-sizing:border-box;width:36px;min-width:36px;max-width:36px;flex:0 0 36px;height:36px;padding:0;border-radius:50%;} .theme-cycle svg{width:18px;height:18px;}
 @media(max-width:768px){
   .site-header{gap:8px;}
   .site-header>div:first-child{flex:1;min-width:0;}
   .site-header h1{font-size:14px;line-height:1.45;}
   .header-actions{flex:0 0 auto;}
   .header-actions .live-badge{display:none!important;}
-  .theme-cycle{width:144px;min-width:144px;max-width:144px;flex:0 0 144px;height:38px;font-size:11px;gap:6px;padding:6px 8px;}
-  .theme-cycle::after{content:'›';font-size:16px;line-height:1;}
+  .theme-cycle{width:36px;min-width:36px;max-width:36px;flex:0 0 36px;height:36px;padding:0;}
 }
-@media(max-width:360px){.site-header{padding:0 10px;gap:6px;}.site-header h1{font-size:12px;}.theme-cycle{width:132px;min-width:132px;max-width:132px;flex-basis:132px;gap:4px;}}
+@media(max-width:360px){.site-header{padding:0 10px;gap:6px;}.site-header h1{font-size:12px;}}
 </style>
 </head>
 <body>
@@ -1053,7 +1044,7 @@ html.remark-locked,html.remark-locked body,html.remark-locked .page-shell{overfl
     <h1 id="site-title">Production Yield Summary Analysis</h1>
     <div class="subtitle">Manufacturing Quality &amp; Production Intelligence &nbsp;·&nbsp; Today: <span id="today-date"></span></div>
   </div>
-  <div class="header-actions"><div class="live-badge"><div class="live-dot"></div>LANKATILES · Ranala Sorting - QA</div><button type="button" class="theme-cycle" id="theme-cycle" onclick="cycleTheme()" aria-label="Change dashboard theme"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18h1.5a1.5 1.5 0 0 0 1-2.6 1.5 1.5 0 0 1 1-2.6H18a3 3 0 0 0 3-3A9 9 0 0 0 12 3Z"/><circle cx="7.5" cy="11" r=".8"/><circle cx="11" cy="7" r=".8"/><circle cx="16" cy="8" r=".8"/></svg><span id="theme-label">Classic Green</span></button></div>
+  <div class="header-actions"><div class="live-badge"><div class="live-dot"></div>LANKATILES · Ranala Sorting - QA</div><button type="button" class="theme-cycle" id="theme-cycle" onclick="cycleTheme()" aria-label="Change dashboard theme"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18h1.5a1.5 1.5 0 0 0 1-2.6 1.5 1.5 0 0 1 1-2.6H18a3 3 0 0 0 3-3A9 9 0 0 0 12 3Z"/><circle cx="7.5" cy="11" r=".8"/><circle cx="11" cy="7" r=".8"/><circle cx="16" cy="8" r=".8"/></svg></button></div>
 </header>
 
 <!-- ═══ NAV ═══ -->
@@ -1313,14 +1304,13 @@ html.remark-locked,html.remark-locked body,html.remark-locked .page-shell{overfl
 <!-- ══════════════════════════════════════════════════════ -->
 <script>
 function themeColor(name){return getComputedStyle(document.documentElement).getPropertyValue(name).trim();}
-const allowedThemes=['classic','ocean','midnight','emerald','slate','purple'];
-const themeNames={classic:'Classic Green',ocean:'Ocean Blue',midnight:'Midnight Dark',emerald:'Emerald Dark',slate:'Slate Grey',purple:'Royal Purple'};
+const allowedThemes=['classic','ocean'];
+const themeNames={classic:'Classic Green',ocean:'Ocean Blue'};
 function cycleTheme(){const i=allowedThemes.indexOf(document.documentElement.dataset.theme);applyTheme(allowedThemes[(i+1)%allowedThemes.length]);}
 function applyTheme(value,refresh=true){
   if(!allowedThemes.includes(value))value='classic';
   document.documentElement.dataset.theme=value;
-  document.getElementById('theme-label').textContent=themeNames[value];
-  document.getElementById('theme-cycle').setAttribute('aria-label','Current theme: '+themeNames[value]+'. Switch to next theme');
+  document.getElementById('theme-cycle').setAttribute('aria-label','Current theme: '+themeNames[value]+'. Switch to '+themeNames[value==='classic'?'ocean':'classic']);
   document.querySelector('meta[name="theme-color"]').content=themeColor('--theme-deep');
   try{localStorage.setItem('yieldDashboardTheme',value);}catch(e){}
   if(refresh){
