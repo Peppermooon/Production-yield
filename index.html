@@ -1312,7 +1312,7 @@ function applyTheme(value,refresh=true){
   document.documentElement.dataset.theme=value;
   document.getElementById('theme-cycle').setAttribute('aria-label','Current theme: '+themeNames[value]+'. Switch to '+themeNames[value==='classic'?'ocean':'classic']);
   document.querySelector('meta[name="theme-color"]').content=themeColor('--theme-deep');
-  try{localStorage.setItem('yieldDashboardTheme',value);}catch(e){}
+  if(refresh){try{localStorage.setItem('yieldManualThemePreference',value);}catch(e){}}
   if(refresh){
     cCfg.plugins.legend.labels.color=themeColor('--muted');
     Object.assign(cCfg.plugins.tooltip,{backgroundColor:themeColor('--surface'),titleColor:themeColor('--accent'),bodyColor:themeColor('--text'),borderColor:themeColor('--border')});
@@ -1322,7 +1322,9 @@ function applyTheme(value,refresh=true){
 }
 // Seasonal opening theme, independent of previously saved selections.
 const seasonalThemeEnd=Date.parse('2026-12-31T00:00:00+05:30');
-applyTheme(Date.now()<seasonalThemeEnd?'ocean':'classic',false);
+let openingTheme=Date.now()<seasonalThemeEnd?'ocean':'classic';
+try{const manual=localStorage.getItem('yieldManualThemePreference');if(allowedThemes.includes(manual))openingTheme=manual;}catch(e){}
+applyTheme(openingTheme,false);
 const SHEET_URL='https://script.google.com/macros/s/AKfycbweD7rEQdPcJWv-v7YjMH7kg3yRQPGmdHuCoNvVbT9EB__9TM5yR8sxDVHLz82OOFNu/exec';
 let rows=[];
 
