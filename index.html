@@ -1320,8 +1320,9 @@ function applyTheme(value,refresh=true){
     if(document.getElementById('page-charts').classList.contains('active'))buildCharts();
   }
 }
-let savedTheme='classic';try{savedTheme=localStorage.getItem('yieldDashboardTheme')||'classic';}catch(e){}
-applyTheme(savedTheme,false);
+// Seasonal opening theme, independent of previously saved selections.
+const seasonalThemeEnd=Date.parse('2026-12-31T00:00:00+05:30');
+applyTheme(Date.now()<seasonalThemeEnd?'ocean':'classic',false);
 const SHEET_URL='https://script.google.com/macros/s/AKfycbweD7rEQdPcJWv-v7YjMH7kg3yRQPGmdHuCoNvVbT9EB__9TM5yR8sxDVHLz82OOFNu/exec';
 let rows=[];
 
