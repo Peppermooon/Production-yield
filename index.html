@@ -981,7 +981,7 @@ html.remark-locked,html.remark-locked body,html.remark-locked .page-shell{overfl
 
 
 /* Stable theme button dimensions across all themes. */
-.theme-cycle{box-sizing:border-box;width:36px;min-width:36px;max-width:36px;flex:0 0 36px;height:36px;padding:0;border-radius:50%;} .theme-cycle svg{width:18px;height:18px;}
+.theme-cycle{box-sizing:border-box;width:36px;min-width:36px;max-width:36px;flex:0 0 36px;height:36px;padding:0;border-radius:50%;}
 @media(max-width:768px){
   .site-header{gap:8px;}
   .site-header>div:first-child{flex:1;min-width:0;}
@@ -991,6 +991,15 @@ html.remark-locked,html.remark-locked body,html.remark-locked .page-shell{overfl
   .theme-cycle{width:36px;min-width:36px;max-width:36px;flex:0 0 36px;height:36px;padding:0;}
 }
 @media(max-width:360px){.site-header{padding:0 10px;gap:6px;}.site-header h1{font-size:12px;}}
+
+.theme-cycle svg{width:18px;height:18px}
+#prediction-dialog{width:min(480px,calc(100% - 28px));max-height:85vh;overflow:auto;box-sizing:border-box;background:var(--surface);color:var(--text);border:1px solid var(--border);border-radius:16px;padding:20px;box-shadow:0 16px 60px #0004;}
+#prediction-dialog::backdrop{background:#0008}
+.pred-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:14px 0;}
+.pred-cell{padding:12px;border:1px solid var(--border);border-radius:10px;background:var(--surface2);overflow-wrap:anywhere;}
+.pred-cell small{display:block;color:var(--muted);font-size:11px;margin-bottom:5px}.pred-cell strong{font-size:18px}.pred-result{background:var(--theme-tint);border-color:var(--accent)}
+
+.pred-inputs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:12px 0}.pred-inputs label{display:block;font-size:12px;color:var(--muted)}.pred-inputs input{display:block;width:100%;box-sizing:border-box;margin-top:6px;padding:10px;border:1px solid var(--border);border-radius:8px;background:var(--surface);color:var(--text);font-size:16px}.pred-inputs input:focus{outline:2px solid var(--accent)}
 </style>
 </head>
 <body>
@@ -1184,6 +1193,7 @@ html.remark-locked,html.remark-locked body,html.remark-locked .page-shell{overfl
   <div class="month-bar">
     <button class="btn btn-primary btn-sm" onclick="loadFromSheet()">⟳ Refresh from Sheet</button>
     <button class="btn btn-outline btn-sm" onclick="exportReportCSV()">⬇ Export CSV</button>
+    <button class="btn btn-outline btn-sm" onclick="showPrediction()">↗ Production &amp; Yield Prediction</button>
   </div>
 
   <div class="kpi-row" id="rpt-kpi-row">
@@ -1197,6 +1207,10 @@ html.remark-locked,html.remark-locked body,html.remark-locked .page-shell{overfl
   </div>
 
   <div id="rpt-body"></div>
+<dialog id="prediction-dialog" aria-labelledby="prediction-title">
+<div style="display:flex;align-items:center;justify-content:space-between;gap:12px"><h3 id="prediction-title" style="margin:0">Month-end prediction</h3><button class="btn btn-outline btn-sm" onclick="document.getElementById('prediction-dialog').close()" aria-label="Close prediction">✕</button></div>
+<div id="prediction-content"></div>
+</dialog>
 
 </div>
 <footer class="version-footer"><span>EST. 01.06.26 · V26.11.26</span></footer>
@@ -1310,7 +1324,7 @@ function cycleTheme(){const i=allowedThemes.indexOf(document.documentElement.dat
 function applyTheme(value,refresh=true){
   if(!allowedThemes.includes(value))value='classic';
   document.documentElement.dataset.theme=value;
-  document.getElementById('theme-cycle').setAttribute('aria-label','Current theme: '+themeNames[value]+'. Switch to '+themeNames[value==='classic'?'ocean':'classic']);
+  document.getElementById('theme-cycle').setAttribute('aria-label','Current theme: '+themeNames[value]+'. Switch to next theme');
   document.querySelector('meta[name="theme-color"]').content=themeColor('--theme-deep');
   if(refresh){try{localStorage.setItem('yieldManualThemePreference',value);}catch(e){}}
   if(refresh){
@@ -1320,7 +1334,6 @@ function applyTheme(value,refresh=true){
     if(document.getElementById('page-charts').classList.contains('active'))buildCharts();
   }
 }
-// Seasonal opening theme, independent of previously saved selections.
 const seasonalThemeEnd=Date.parse('2026-12-31T00:00:00+05:30');
 let openingTheme=Date.now()<seasonalThemeEnd?'ocean':'classic';
 try{const manual=localStorage.getItem('yieldManualThemePreference');if(allowedThemes.includes(manual))openingTheme=manual;}catch(e){}
@@ -2279,6 +2292,32 @@ async function saveTypeToList(type){
   }
 }
 
+function showPrediction(){
+  const dialog=document.getElementById('prediction-dialog'), body=document.getElementById('prediction-content');
+  const period=getReportingPeriod(), month=period.from.slice(0,7);
+  const daily=new Map();
+  for(const r of rows){const d=normDateStr(r.date);if(!d||d.slice(0,7)!==month||d>period.to)continue;
+    const total=Number(r.total),sal=Number(r.sal);if(!Number.isFinite(total)||!Number.isFinite(sal)||total<0||sal<0||sal>total)continue;
+    const a=daily.get(d)||{total:0,sal:0};a.total+=total;a.sal+=sal;daily.set(d,a);
+  }
+  const dates=[...daily.keys()].sort();
+  const total=[...daily.values()].reduce((a,b)=>a+b.total,0),sal=[...daily.values()].reduce((a,b)=>a+b.sal,0);
+  if(!dates.length||total<=0){body.textContent='No production data available for the reporting month.';dialog.showModal();return;}
+  const last=dates[dates.length-1], elapsed=Number(last.slice(8,10)), [y,m]=month.split('-').map(Number), days=new Date(y,m,0).getDate(),remaining=days-elapsed;
+  const avg=total/elapsed,yieldPct=sal/total*100;
+  const cell=(label,value,highlight=false)=>`<div class="pred-cell ${highlight?'pred-result':''}"><small>${label}</small><strong>${value}</strong></div>`;
+  body.innerHTML=`<p style="color:var(--muted);font-size:12px;margin-top:12px">${new Date(y,m-1,1).toLocaleDateString('en-GB',{month:'long',year:'numeric'})} · As at ${fmtDateLocal(last)}</p><div class="pred-grid">${cell('Current production (SQM)',fmt(total))}${cell('Current weighted yield',fmtP(yieldPct))}${cell('Average daily production (SQM)',fmt(avg))}${cell('Remaining calendar days',remaining)}</div><h4 style="margin:14px 0 0">Forecast assumptions</h4><div class="pred-inputs"><label>Expected daily production (SQM)<input id="pred-daily" type="number" min="0" step="any" inputmode="decimal"></label><label>Expected daily yield (%)<input id="pred-yield" type="number" min="0" max="100" step="any" inputmode="decimal"></label></div><button type="button" class="btn btn-outline btn-sm" id="pred-reset">Reset to Average</button><div id="pred-results" class="pred-grid" aria-live="polite"></div><p style="font-size:12px;color:var(--muted);line-height:1.5">Forecast uses the full reporting month, regardless of date filters. Earlier unrecorded calendar days count as zero. Editable assumptions apply only to remaining days; actual production and saleable quantities are preserved. Month-end yield is production-weighted. Estimate only.</p>`;
+  const dailyInput=body.querySelector('#pred-daily'),yieldInput=body.querySelector('#pred-yield'),results=body.querySelector('#pred-results');
+  function update(){
+    const p=dailyInput.valueAsNumber,q=yieldInput.valueAsNumber;
+    if(!Number.isFinite(p)||p<0||!Number.isFinite(q)||q<0||q>100){results.textContent='Enter non-negative daily production and yield between 0 and 100%.';return;}
+    const forecast=total+p*remaining, saleable=sal+p*remaining*q/100;
+    results.innerHTML=cell('Predicted month-end production (SQM)',fmt(forecast),true)+cell('Predicted month-end yield',fmtP(saleable/forecast*100),true)+cell('Predicted saleable (SQM)',fmt(saleable),true)+cell('Expected remaining production (SQM)',fmt(p*remaining));
+  }
+  function reset(){dailyInput.value=avg.toFixed(1);yieldInput.value=yieldPct.toFixed(1);update();}
+  dailyInput.addEventListener('input',update);yieldInput.addEventListener('input',update);body.querySelector('#pred-reset').addEventListener('click',reset);reset();
+  dialog.showModal();
+}
 /* EXPORT REPORT CSV */
 function exportReportCSV(){
   const filtered=getReportRows();
