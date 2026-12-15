@@ -1031,8 +1031,9 @@ html:has(#prediction-dialog[open]),body:has(#prediction-dialog[open]),html:has(#
 
 /* Mobile-only alignment: equal action buttons and centered controls. */
 @media(max-width:768px){
- #page-report .month-bar{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));align-items:stretch;gap:8px;}
- #page-report .month-bar .btn{display:flex;align-items:center;justify-content:center;text-align:center;width:100%;min-width:0;height:60px;padding:6px 5px;font-size:12px;line-height:1.25;white-space:normal;overflow-wrap:anywhere;border-radius:18px;border-width:1px;border-style:solid;border-color:var(--border);}
+ #page-report .month-bar{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:stretch;gap:8px;}
+ #page-report .month-bar .btn[onclick="showPrediction()"]{grid-column:1 / -1;}
+ #page-report .month-bar .btn{display:flex;align-items:center;justify-content:center;text-align:center;width:100%;min-width:0;height:44px;padding:6px 5px;font-size:12px;line-height:1.25;white-space:normal;overflow-wrap:anywhere;border-radius:18px;border-width:1px;border-style:solid;border-color:var(--border);}
  .date-range-bar{display:grid;grid-template-columns:repeat(2,minmax(0,1fr)) 64px;align-items:end;gap:8px;}
  .date-range-bar .form-group{width:100%;min-width:0;}
  .date-range-bar .form-group label{text-align:center;}
