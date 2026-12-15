@@ -1049,6 +1049,14 @@ html:has(#prediction-dialog[open]),body:has(#prediction-dialog[open]),html:has(#
  #prediction-dialog #pred-reset{display:block;margin:0 auto;min-height:44px;text-align:center;}
 }
 
+
+/* iOS Safari and standalone viewport containment */
+@media(max-width:768px){
+ html{height:100%;height:100dvh;overflow:hidden;overscroll-behavior:none;}
+ body{position:fixed;inset:0;width:100%;height:100%;height:100dvh;min-height:0;overflow:hidden;overscroll-behavior:none;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);}
+ .site-header{position:relative;top:auto;flex:0 0 auto;height:auto;min-height:60px;padding-top:10px;padding-bottom:10px;box-sizing:border-box;}
+ .page-shell{flex:1 1 0;min-height:0;overscroll-behavior-y:contain;}
+}
 </style>
 </head>
 <body>
